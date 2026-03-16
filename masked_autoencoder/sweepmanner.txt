@@ -6,9 +6,3 @@ sbatch sweep.sbatch
 bash pick_best.sh
 
 python submit.py --checkpoint sweep_3325164_5/best_model.pt --tta-epochs 5 --tta-lr 1e-4 --ridge-blend 0.1 --output sub_best_tta5_r01.csv
-
-# 3. Submit TTA+ridge sweep using the best checkpoint
-export MAE_CKPT=sweep_JOBID_N/best_model.pt
-sbatch submit_sweep.sbatch
-
-# 4. Upload the best submission CSVs to Kaggle
